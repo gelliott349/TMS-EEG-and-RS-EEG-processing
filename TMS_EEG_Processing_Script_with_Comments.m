@@ -9,28 +9,28 @@ load('C:\your path\SUBID\SUBIDTMS.bdf')
 eeglab
 EEG = pop_biosig('C:\your path\SUBID\SUBIDTMS.bdf', 'ref',17);
 EEG.setname='SUBID';
-EEG = pop_saveset( EEG, 'filename','SUBID.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID.set','filepath','C:\\your path\\SUBID\\');
 
 %re-reference to mastoids
 EEG = pop_reref( EEG, [17 18] );
 EEG.setname='SUBID_ref';
-EEG = pop_saveset( EEG, 'filename','SUBID_ref.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID_ref.set','filepath','C:\\your path\\SUBID\\');
 
 %load channel locations
 EEG = pop_editset(EEG, 'chanlocs', 'C:\\your path\\chanlocs.txt');
 EEG=pop_chanedit(EEG, {'lookup','standard-10-5-cap385.elp'});
-EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc.set','filepath','C:\\your path\\SUBID\\');
 
 %find pulse artifacts
 EEG = pop_tesa_findpulse( EEG, 'Cz', 'refract', 3, 'rate', 1000, 'tmsLabel', 'TMS', 'plots', 'off');
 
 %delete first event (recording start)
 EEG = pop_editeventvals(EEG,'delete',1);
-EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc.set','filepath','C:\\your path\\SUBID\\');
 
 %epoch into trials based on triggers
 EEG = pop_epoch( EEG, {  '65520'  }, [-1.5  1.5], 'newname', 'SUBID_ref_loc_epoch', 'epochinfo', 'yes');
-EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc_epoch.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc_epoch.set','filepath','C:\\your path\\SUBID\\');
 
 %correct trigger latency
 EEG = pop_tesa_fixevent( EEG, 'Cz', [-1 1], '65520', 'refract', 3, 'rate', 1000 );
@@ -42,7 +42,7 @@ F = length(EEG.epoch)
 G = F-100
 EEG = pop_select( EEG, 'rmtrial',[1:G] );
 [ALLEEG EEG CURRENTSET] = pop_newset(ALLEEG, EEG, 1,'setname','SUBID_ref_loc_epochs_SP','savenew','SUBID_ref_loc_epochs_SP','gui','off'); 
-EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc_epochs_SP.set','filepath','C:\\yourpath\\SUBID\\');
+EEG = pop_saveset( EEG, 'filename','SUBID_ref_loc_epochs_SP.set','filepath','C:\\your path\\SUBID\\');
 
 %remove baseline
 EEG = pop_rmbase( EEG,[]);
